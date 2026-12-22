@@ -1,0 +1,20 @@
+con-ron: reading Challenge.ndjson
+con-ron: reading Solution.ndjson
+con-ron: parse done: 66317 fold records — the file's 66317, 0 built-in prelude records synthesised; store 9419671 expression, 3313 level, 426192 name nodes t=18.178s (parse 18.178s)
+con-ron: checking: 66317 declarations on 3 workers t=18.178s
+con-ron: check 29908 (45%) t=38.179s
+con-ron: check 45104 (68%) t=58.185s
+con-ron: check 56229 (84%) t=78.187s
+con-ron: check 62550 (94%) t=98.187s
+con-ron: check 66209 (99%) t=118.230s
+con-ron: check done: 66317 declarations t=122.084s (check 103.906s)
+con-ron: done: parse 18.178s, check 103.906s, 3 workers t=122.084s
+con-ron: parse done: 23085 fold records — the file's 23085, 0 built-in prelude records synthesised; store 9419671 expression, 3313 level, 426192 name nodes t=123.238s (parse 123.238s)
+con-ron: checking: 23085 declarations on 3 workers t=123.238s
+con-ron: check 17390 (75%) t=143.241s
+con-ron: check done: 23085 declarations t=145.479s (check 22.241s)
+con-ron: done: parse 123.238s, check 22.241s, 3 workers t=145.479s
+con-ron: accepted 23085 declarations, 3 axioms justified by the solution Solution.ndjson (66317 declarations accepted) (--verified)
+con-ron: theorem Review.theorem11 justified by the solution
+con-ron: theorem Review.theorem12 justified by the solution
+con-ron: theorem Review.theorem21 justified by the solution

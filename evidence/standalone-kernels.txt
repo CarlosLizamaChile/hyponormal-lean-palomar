@@ -1,0 +1,4 @@
+Lean accepted
+con-ron: accepted 66317 declarations (--verified)
+con-ron accepted
+NanoDa accepted

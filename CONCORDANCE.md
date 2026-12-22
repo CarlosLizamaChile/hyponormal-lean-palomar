@@ -1,0 +1,38 @@
+# Reading the paper against the Lean sources
+
+**Daniel Kmita and Carlos Lizama, *Invariant subspaces for hyponormal operators*, manuscript version 2, software 1.1.0.**
+
+This index describes how the formal proof covers each numbered result. Several intermediate results have more than one formal counterpart. Each row identifies places to inspect. Only Theorems 1.1, 1.2 and 2.1 are comparison targets. Unless explicitly qualified, code names inside the table start with `Hyponormal.` and filenames are relative to `Hyponormal/`.
+
+## Test the statements first
+
+Read [Challenge.lean](Challenge.lean) before [Solution.lean](Solution.lean). The first file imports only Mathlib and has three deliberate placeholders for comparison. In particular, it gives the finite matrix defining a section determinant. The second file proves the targets independently, without importing Challenge. The auxiliary statement `Review.J_eq` identifies the inverse written in the operator ring with the inverse supplied by the positive regularization. For the canonical version inspect [FullStatements.lean](Hyponormal/FullStatements.lean).
+
+| Result | Where to look | What to compare |
+| --- | --- | --- |
+| Theorem 1.1 | `Paper.invariant_subspace` in [Paper](Hyponormal/Paper.lean) and `Review.theorem11` | An arbitrary complex Hilbert space of infinite dimension. Both properness and nontriviality have explicit witnesses in the review target. |
+| Theorem 1.2 | `Paper.orthogonal_vectors`, [Dictionary](Hyponormal/Dictionary.lean), [Orbits](Hyponormal/Orbits.lean) and `Review.theorem12` | The rational functions have denominators nonzero on the spectrum. The rank is that of the range of the self-commutator. The same pair works for all commuting operators, and the same first vector generates the orbit closure. |
+| Theorem 2.1 | `Article.theorem_2_1`, `Paper.determinant_criterion` in [BasisCriterion](Hyponormal/BasisCriterion.lean) and `Review.theorem21` | Compare the factor, trace and growth hypotheses. The canonical version uses the square root restricted to the closed defect space. The review target allows any factor and Hilbert bases. |
+| Lemma 2.2 | `Article.lemma_2_2` and [RationalBounds](Hyponormal/RationalBounds.lean) | One rationally cyclic vector gives a trace bound, the determinant bound and the two-radius inequality. See also [Compression](Hyponormal/Compression.lean) and [Galerkin](Hyponormal/Galerkin.lean). |
+| Lemma 3.1 | `local_analytic` in [Endgame](Hyponormal/Endgame.lean) | The dense orbits of the commutant are used at the given spectral point. This occurs inside the contradiction argument. |
+| Lemma 3.2 | `Wave.lemma_3_2` in [HeatBound](Hyponormal/HeatBound.lean), [MajorLimit](Hyponormal/MajorLimit.lean) and [HeatSquare](Hyponormal/HeatSquare.lean) | The order of the operator factors is preserved. The two bounds concern positive forms and area divided by π. |
+| Proposition 3.3 | `Paper.proposition_3_3` in [Criterion](Hyponormal/Criterion.lean), [Annulus](Hyponormal/Annulus.lean) and [Cutoff](Hyponormal/Cutoff.lean) | The annular test has two distinct constant values. The formal series starts at zero, which adds a finite term. |
+| Lemma 4.1 | `Article.log_harmonic`, [Harmonic](Hyponormal/Harmonic.lean), [Superharmonic](Hyponormal/Superharmonic.lean) and `FormDet.U_bounds` | The four real second derivatives have zero sum for the log determinant and nonpositive sum for the other potential off the plane. Check monotonicity separately. |
+| Lemma 4.2 | `Article.lemma_4_2`, [ReflectionJ](Hyponormal/ReflectionJ.lean) and [ReflectionPDE](Hyponormal/ReflectionPDE.lean) | The input growth bound is local in the positive radius, up to one. The conclusion applies for every pair of ordered positive radii. The order of Schur complements is expressed by quadratic forms. |
+| Lemma 5.1 | `Riesz.increments` in [Decomposition](Hyponormal/Decomposition.lean) and [AcrossPlane](Hyponormal/AcrossPlane.lean) | The limit holds for all positive real radii tending to zero. The lower bound is uniform on compact subsets of a disk. The local Newton representation needs only a continuous remainder. |
+| Corollary 5.2 | `Paper.corollary_5_2` and [SlowSet](Hyponormal/SlowSet.lean) | A single compact set of positive area and a single initial scale work for both estimates. The assumptions include transitivity. |
+| Proposition 6.1 | [Schur](Hyponormal/Schur.lean) and `SchurLink.proposition_6_1` in [SchurLink](Hyponormal/SchurLink.lean) | The abstract block estimates imply the operator comparison and a continuous dual field. The application specializes to ε = 1/1000. |
+| Lemma 7.1 | `Correction.correction_with_far` in [Correction](Hyponormal/Correction.lean) | Both the local correction and the estimate away from its centre are needed for the final decay bound. |
+| Lemma 7.2 | `Correction.averages`, `Correction.consistent` in [Correction](Hyponormal/Correction.lean) and `LocalTree.cell` in [LocalTree](Hyponormal/LocalTree.lean) | Check measurable weights, normalization by the area of the full square and consistency under finite subdivisions. |
+| Lemma 8.1 | `Tiles.active_leaf` in [ActiveLeaf](Hyponormal/ActiveLeaf.lean), `Tiles.layers_exist` in [Layers](Hyponormal/Layers.lean) and `Tiles.scheme` in [Squares](Hyponormal/Squares.lean) | A point satisfying the criterion certifies a stop. The preceding failed test holds at every point of the predecessor in E. This controls the lower bound on the whole active piece. |
+| Proposition 8.2 | `Selection.Grid.complex_selection` in [Selection](Hyponormal/Selection.lean) and [BoxGrid](Hyponormal/BoxGrid.lean) | The finite labels encode the exact area weights, including multiplicities. The selected averages converge in norm and retain positive pairing with the initial vector. |
+| Lemma 9.1 | `Bridge.Geometry.decay_error` in [Bridge](Hyponormal/Bridge.lean) and `LocalTree.from_cells` | Check the uniform decay on a selected square, survival of the first vector and passage to the limit with one sequence of choices for all commuting operators. |
+
+## Distinctions that matter in a review
+
+- The proof in print derives Theorem 1.2 from Theorem 2.1. The direct Lean proof of Theorem 1.2 can go from the compression inequality to the two-radius comparison, with a separate scalar argument for rank one. There is also a proof of Theorem 2.1 in the project. The direct route alone would not establish that criterion.
+- The definition of trace class is used only for a positive operator. See [TraceBound](Hyponormal/TraceBound.lean) for the equivalence with diagonal summability. [Fredholm](Hyponormal/Fredholm.lean) identifies the finite-section limit. [Domain](Hyponormal/Domain.lean) gives the product formula **given** a diagonalizing basis. The proofs require no choice of such a basis and do not implement the whole trace-ideal theory.
+- The argument for the logarithmic derivative uses finite tangent inequalities. The written proof uses the trace-norm differentiation formula. For the increment limit, the formal proof regularizes the kernel to obtain the continuous remainder needed in the argument.
+- The order of multiplication and the fixed pair of vectors are essential. Mathlib uses the inner product linear in its second argument. Vanishing is preserved under conjugation.
+- The local statements with hypotheses concerning intermediate data are intentional. [Targets](Hyponormal/Targets.lean), in particular `all_inputs`, discharges the estimates and geometric construction used by the direct proof.
+- The formal checks do not establish originality, historical assertions, attribution, or the correctness of every intermediate sentence in the exposition.

@@ -1,0 +1,14 @@
+.lake/
+*.olean
+*.ilean
+*.olean.*
+*.ir
+.DS_Store
+._*
+__MACOSX/
+__pycache__/
+*.pyc
+.env
+*.swp
+.vscode/
+.idea/

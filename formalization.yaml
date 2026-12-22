@@ -1,0 +1,170 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Invariant subspaces for hyponormal operators"
+  description: >-
+    We formalize three results on bounded hyponormal operators on complex
+    Hilbert spaces. In infinite dimension every such operator has a nonzero
+    proper closed invariant subspace. Under rational cyclicity or a rank-one
+    self-commutator, we obtain two nonzero vectors such that the entire
+    commutant orbit of the first is orthogonal to the second. The closure
+    of this orbit is hyperinvariant. A separate theorem gives
+    a sufficient condition for this orthogonality in terms of the growth of
+    a perturbation determinant for a nonscalar operator with trace-class
+    self-commutator.
+  authors: ["Daniel Kmita", "Carlos Lizama"]
+  responsible_maintainers: ["Carlos Lizama"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.FA"]
+  msc2020: ["47A15", "47B20", "47B10"]
+
+sources:
+  - title: "Invariant subspaces for hyponormal operators"
+    authors: ["Daniel Kmita", "Carlos Lizama"]
+    type: paper
+    relationship: formalizes
+    id: "SHA-256:088fec01d9a94110ce00fa46994d1bf78feb1f0424ac529381bc3ece8998a8c6"
+    location: "Manuscript version 2, Theorems 1.1, 1.2 and 2.1, and Appendix A"
+    note: >-
+      The identifier is the SHA-256 digest of the revised LaTeX source,
+      before public software links are added. The theorem numbers below refer to this
+      revision. The authors' mathematical exposition and the formalization
+      developed in parallel. This record makes no claim of priority.
+  - title: "Invariant subspaces for hyponormal operators"
+    authors: ["Daniel Kmita", "Carlos Lizama"]
+    type: paper
+    relationship: background
+    id: "https://hexagonmath.org/2612.05524v1"
+    location: "Hexagon, version 1, 21 December 2026"
+    note: >-
+      The first public version states the general invariant subspace result.
+      The hyperinvariant subspace theorem and the determinant criterion are
+      identified by their numbers in the revised manuscript.
+
+related_formalizations:
+  - id: "SHA-256:b8898a2d1f05b573fee510cb9d42a367bb3832fcf484db2b8ee70e0605fc88bd"
+    relationship: builds-on
+    note: >-
+      This digest identifies the authors' private Lean 4.19.0 development
+      as packaged in Hyponormal_Lean_1.0.0.zip.
+      This project adapts that development to the module system and separates
+      the comparison statements from the proofs. Results of the earlier
+      checks concern the earlier snapshot.
+
+status:
+  scope: >-
+    The three comparison targets concern theorems from the revised paper.
+    The three deliberate open statements in Challenge.lean are excluded
+    from the counts below. Solution.lean proves each claim independently.
+    No separability hypothesis is imposed. The hyperinvariance conclusion
+    of Theorem 1.2 is restricted to the two stated classes. The formalization
+    does not claim hyperinvariance for all nonscalar hyponormal operators.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: Review.theorem11
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Review.theorem12
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+    - declaration: Review.theorem21
+      file: Solution.lean
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: comparator.json
+
+automation:
+  methods:
+    - method: agent
+      framework: "OpenAI ChatGPT"
+      tool_setup: >-
+        The authors selected the problem and directed the investigation.
+        ChatGPT helped develop the arguments, including the determinant
+        estimates, local corrections and selection of squares, and drafted
+        mathematical prose.
+    - method: agent
+      framework: "OpenAI ChatGPT"
+      tool_setup: >-
+        ChatGPT generated the Lean statements and proof scripts, developed
+        verification scripts, ran local checks on the original development,
+        and compared the formal statements with the manuscript.
+    - method: agent
+      framework: "OpenAI ChatGPT"
+      tool_setup: >-
+        ChatGPT adapted the formalization for comparison, prepared the
+        statement and solution modules, and assembled the project metadata.
+  notes: >-
+    These accounts describe the roles of the automated system across phases.
+    No exact per-session model list is asserted.
+
+fidelity:
+  divergences: >-
+    Hyponormality is expressed by the adjoint norm inequality. Mathlib takes
+    the inner product to be linear in the second variable, which does not
+    affect vanishing. Theorem 2.1 uses an arbitrary Hilbert space factor D,
+    including the canonical one in the paper. The Lean statement allows
+    arbitrary dimension and a real growth constant whose nonnegativity
+    follows from the bound. It uses diagonal summability for a positive
+    trace-class operator and finite sections for the determinant. The direct
+    proof of Theorem 1.2 treats the two cases separately. The determinant
+    criterion has its own proof. The logarithmic derivative uses finite
+    tangent inequalities, and a continuous remainder suffices in the proof
+    concerning dyadic increments. No assertion is made that every sentence
+    of the exposition, the bibliography, or novelty has been verified.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Automated review compared the mathematical targets with the revised
+    manuscript. The Lean 4.37.1 axiom reports list only propext,
+    Classical.choice and Quot.sound for each proved declaration. The local
+    Comparator run checked statements and axioms but its integrated
+    kernel stage was blocked by bubblewrap. Separate checker results
+    are recorded in evidence/README.md. This disclosure does not
+    attest to independent human review, author verification of every step,
+    successful registration, or a third-party assessment of correctness.
+
+alignment:
+  namespace: Review
+  statements:
+    - source: "Theorem 1.1"
+      lean: Review.theorem11
+      module: Solution
+      note: >-
+        Let T be bounded on an infinite-dimensional complex Hilbert space.
+        If ||T* x|| is at most ||T x|| for all x, the theorem exhibits a
+        closed linear subspace M mapped into itself by T, a nonzero member of
+        M and a vector outside M.
+    - source: "Theorem 1.2"
+      lean: Review.theorem12
+      module: Solution
+      note: >-
+        Assume in addition that one vector has dense orbit under rational
+        functions of T with poles off its spectrum, or that T*T - TT* has
+        rank one. There are nonzero v and y such that S v is orthogonal to
+        y for every bounded S commuting with T. The closure of the orbit
+        of the same v contains v, excludes y and is invariant under every
+        such S.
+    - source: "Theorem 2.1"
+      lean: Review.theorem21
+      module: Solution
+      note: >-
+        Let T be bounded, nonscalar and hyponormal on a complex Hilbert
+        space. Suppose C = T*T - TT* is trace class and equals DD*. Write
+        A = aI - T and J = I + D* (AA* + r^2 I)^{-1} D. For some fixed
+        real L and every complex a and 0 < r <= 1, assume that the
+        determinants of the finite sections of J, indexed by finite
+        subsets of a Hilbert basis and ordered by inclusion, tend to a
+        value at most 1 + L/r^2. Then a single pair of nonzero vectors
+        v and y satisfies the same orthogonality for every bounded S
+        commuting with T. This criterion requires neither of the extra
+        hypotheses of Theorem 1.2.

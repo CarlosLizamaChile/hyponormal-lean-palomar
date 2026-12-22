@@ -1,0 +1,22 @@
+cff-version: "1.2.0"
+message: "Please cite the authors, title and exact software version used."
+title: "Invariant subspaces for hyponormal operators — Lean formalization"
+type: software
+license: "Apache-2.0"
+version: "1.1.0"
+authors:
+  - family-names: "Kmita"
+    given-names: "Daniel"
+    orcid: "https://orcid.org/0000-0001-9196-6051"
+  - family-names: "Lizama"
+    given-names: "Carlos"
+    orcid: "https://orcid.org/0000-0002-9807-1100"
+abstract: >-
+  Lean 4.37.1 proofs for the invariant subspace theorem for bounded hyponormal
+  operators, a hyperinvariant subspace theorem under additional hypotheses
+  and a perturbation determinant criterion.
+keywords:
+  - "operator theory"
+  - "invariant subspaces"
+  - "Lean 4"
+  - "hyponormal operators"

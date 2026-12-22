@@ -1,0 +1,10 @@
+Review.theorem11.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H) :
+  Review.invariant T
+Review.theorem12.{u_1} {H : Type u_1} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H] (T : H →L[ℂ] H) :
+  Review.hyper T
+Review.theorem21.{u_1, u_2, u_3, u_4} {H : Type u_1} {K : Type u_2} [NormedAddCommGroup H] [InnerProductSpace ℂ H]
+  [CompleteSpace H] [NormedAddCommGroup K] [InnerProductSpace ℂ K] [CompleteSpace K] {ι : Type u_3} {κ : Type u_4}
+  (T : H →L[ℂ] H) (D : K →L[ℂ] H) (e : HilbertBasis ι ℂ H) (b : HilbertBasis κ ℂ K) (Λ : ℝ) : Review.criterion T D e b Λ
+'Review.theorem11' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.theorem12' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Review.theorem21' depends on axioms: [propext, Classical.choice, Quot.sound]
